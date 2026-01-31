@@ -2,17 +2,17 @@ import { enqueueSnackbar } from "notistack";
 import * as React from "react";
 import { useEffect } from "react";
 
+import { useMeasureFlow } from "../../hooks/MeasureFlow/UseMeasureFlow";
 import { MeasureContext, ScreenType } from "../../hooks/UseMeasureContext";
 import { useStaticTranslation } from "../../hooks/UseTranslation";
-import { MeasureType } from "../../services/core-service/interfaces";
+import { Measure, MeasureType } from "../../services/core-service/interfaces";
 import { useMeasureStepperStore } from "../../stores/MeasureStepperStore";
 import { useMeasureValuesStore } from "../../stores/MeasureValuesStore";
 
 import { MeasureStepperActions } from "./MeasureStepperActions";
-
 export interface MeasureStepperProviderProps {
   measuresUpdated: (useNoValues?: boolean) => Promise<void>;
-  children : React.ReactNode
+  children: React.ReactNode;
 }
 
 export function MeasureStepperProvider({
@@ -23,77 +23,124 @@ export function MeasureStepperProvider({
   const {
     loading,
     initialized,
-    currentMeasureIndex,
-    measures: { length: measureCount },
+    currentMeasureIndexes,
+    firstStepIndexes,
     loadMeasures,
-    getCurrentMeasure,
+    getCurrentMeasures,
     moveBack,
     moveNext,
-    moveFirst } = useMeasureStepperStore();
-  const currentMeasure = getCurrentMeasure();
-  const { getMeasureValue, setMeasureValue, clearAllMeasureValues } = useMeasureValuesStore();
-  const [ submittedLastMeasure, setSubmittedLastMeasure ] = React.useState(false);
-
+    moveFirst,
+    isFinalStep,
+  } = useMeasureStepperStore();
+  const currentMeasures = getCurrentMeasures();
+  const { getMeasureValues, setMeasureValues, clearAllMeasureValues } =
+    useMeasureValuesStore();
+  const [submittedLastMeasure, setSubmittedLastMeasure] = React.useState(false);
+  const { isFinalScreen, showFinalScreen, hideFinalScreen } = useMeasureFlow();
   useEffect(() => {
-    if(!initialized) {
+    if (!initialized) {
       loadMeasures();
     }
   }, []);
 
   const handleClickBack = () => {
     setSubmittedLastMeasure(false);
+    hideFinalScreen();
     if (!submittedLastMeasure) {
       moveBack();
     }
   };
 
   const handleClickSubmit = async () => {
-    if (!currentMeasure) {
+    if (!currentMeasures || currentMeasures.length === 0) {
       return;
     }
 
-    const measureValue = getMeasureValue(currentMeasure);
+    const measureValues = getMeasureValues(currentMeasures);
     let newMeasureAccepted = false;
 
-    switch (currentMeasure.type) {
-      case MeasureType.String:
-      case MeasureType.Number:
-        if (measureValue) {
-          if (!!currentMeasure.minValue && Number(measureValue) < currentMeasure.minValue) {
-            enqueueSnackbar(t("sport.rank.alerts.measureBelowMin", { min: currentMeasure.minValue }), { variant: "error" });
-            return;
-          }
+    const hasEmpty = !isFinalStep() && measureValues.some((val) => val === "");
 
-          if (!!currentMeasure.maxValue && Number(measureValue) > currentMeasure.maxValue) {
-            enqueueSnackbar(t("sport.rank.alerts.measureAboveMax", { max: currentMeasure.maxValue }), { variant: "error" });
-            return;
-          }
+    if (hasEmpty) {
+      enqueueSnackbar(t("sport.rank.alerts.emptyFormField"), {
+        variant: "error",
+      });
+      return;
+    }
 
-          newMeasureAccepted = true;
-        } else if (currentMeasure.options.length > 0) {
-          setMeasureValue(currentMeasure, currentMeasure.options[0]);
-          newMeasureAccepted = true;
-        }
-        break;
-      case MeasureType.Boolean:
-        if (measureValue) {
-          newMeasureAccepted = true;
-        } else {
-          setMeasureValue(currentMeasure, "false");
-          newMeasureAccepted = true;
-        }
-        break;
-      default:
-        break;
+    for (let i = 0; i < currentMeasures.length; i++) {
+      const currentMeasure = currentMeasures[i];
+      const measureValue = measureValues[i];
+
+      switch (currentMeasure.type) {
+        case MeasureType.String:
+        case MeasureType.Number:
+          if (measureValue) {
+            if (
+              !!currentMeasure.minValue &&
+              Number(measureValue) < currentMeasure.minValue
+            ) {
+              enqueueSnackbar(
+                t("sport.rank.alerts.measureBelowMin", {
+                  min: currentMeasure.minValue,
+                }),
+                { variant: "error" }
+              );
+              return;
+            }
+
+            if (
+              !!currentMeasure.maxValue &&
+              Number(measureValue) > currentMeasure.maxValue
+            ) {
+              enqueueSnackbar(
+                t("sport.rank.alerts.measureAboveMax", {
+                  max: currentMeasure.maxValue,
+                }),
+                { variant: "error" }
+              );
+              return;
+            }
+
+            newMeasureAccepted = true;
+          } else if (currentMeasure.options.length > 0) {
+            setMeasureValues(
+              currentMeasures,
+              currentMeasures.map((m) => m.options[0])
+            );
+            newMeasureAccepted = true;
+          }
+          break;
+        case MeasureType.Boolean:
+          if (measureValue) {
+            newMeasureAccepted = true;
+          } else {
+            setMeasureValues(
+              currentMeasures,
+              currentMeasures.map(() => "false")
+            );
+            newMeasureAccepted = true;
+          }
+          break;
+        default:
+          break;
+      }
     }
 
     if (!newMeasureAccepted) {
-      enqueueSnackbar(t("sport.rank.alerts.nonValidMeasure"), { variant: "error" });
-    }
-    else{
+      enqueueSnackbar(t("sport.rank.alerts.nonValidMeasure"), {
+        variant: "error",
+      });
+    } else {
       await measuresUpdated();
-      if (moveNext() === currentMeasure) {
+      // if (JSON.stringify(moveNext()) === JSON.stringify(currentMeasures)) {
+      //   setSubmittedLastMeasure(true);
+      // }
+      if (isFinalStep()) {
         setSubmittedLastMeasure(true);
+        showFinalScreen();
+      } else {
+        moveNext();
       }
     }
   };
@@ -103,32 +150,57 @@ export function MeasureStepperProvider({
     await measuresUpdated(true);
     moveFirst();
     setSubmittedLastMeasure(false);
-  }
+    hideFinalScreen();
+  };
 
-  const handleSetCurrentValue = (value?: string) => {
-    if (!currentMeasure) {
+  // const formSteps = [
+  //   ["age", "gender", "height"],
+  //   ["wing_span", "weight", "somatotype"],
+  //   ["jawline", "resting_hr", "blood_type"],
+  //   ["long_jump", "shuttle_run"],
+  //   ["throw", "kick"],
+  // ];
+
+  const handleSetCurrentValue = (values?: string[]) => {
+    if (!currentMeasures || currentMeasures.length === 0) {
       return;
     }
 
     setSubmittedLastMeasure(false);
-    setMeasureValue(currentMeasure, value);
-  }
+    setMeasureValues(currentMeasures, values || []);
+  };
 
-  const actions = <MeasureStepperActions
-    onClickBack={handleClickBack}
-    onClickSubmit={handleClickSubmit}
-    onClickReset={handleClickReset}
-    firstStep={currentMeasureIndex === 0}
-    lastStep={currentMeasureIndex === measureCount - 1}
-    showReset={submittedLastMeasure}
-    showSubmit={true}
-  />
+  const actions = (
+    <MeasureStepperActions
+      onClickBack={handleClickBack}
+      onClickSubmit={handleClickSubmit}
+      onClickReset={handleClickReset}
+      firstStep={
+        JSON.stringify(currentMeasureIndexes) ===
+        JSON.stringify(firstStepIndexes)
+      }
+      lastStep={isFinalStep()}
+      showReset={isFinalScreen}
+      showSubmit={true}
+    />
+  );
 
-  const screenType = submittedLastMeasure ? ScreenType.Final : ScreenType.Measuring;
+  const screenType = submittedLastMeasure
+    ? ScreenType.Final
+    : ScreenType.Measuring;
 
   return (
-    <MeasureContext.Provider value={{ loading, screenType, actions, currentValue: getMeasureValue(currentMeasure!), setCurrentValue: handleSetCurrentValue, currentMeasure }}>
-      { children}
+    <MeasureContext.Provider
+      value={{
+        loading,
+        screenType,
+        actions,
+        currentValues: getMeasureValues(currentMeasures as Measure[]),
+        setCurrentValues: handleSetCurrentValue,
+        currentMeasures,
+      }}
+    >
+      {children}
     </MeasureContext.Provider>
   );
 }

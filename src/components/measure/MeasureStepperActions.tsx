@@ -8,6 +8,8 @@ import React from "react";
 import { useStaticTranslation } from "../../hooks/UseTranslation";
 import { ConfirmationPopover } from "../common/ConfirmationPopover";
 
+import { AppointmentModal } from "./AppointmentForm";
+
 interface MeasureStepperActionsProps {
   onClickBack: () => void;
   onClickSubmit: () => Promise<void>;
@@ -31,13 +33,23 @@ export const MeasureStepperActions: React.FC<MeasureStepperActionsProps> = ({
 }) => {
   const { t } = useStaticTranslation();
   const [isSubmitting, setIsSubmitting] = React.useState<boolean>(false);
+  const [showAppointmentModal, setShowAppointmentModal] =
+    React.useState<boolean>(false);
 
+  // const handleSubmit = async () => {
+  //   setIsSubmitting(true);
+  //   await onClickSubmit();
+  //   setIsSubmitting(false);
+  // };
   const handleSubmit = async () => {
-    setIsSubmitting(true);
-    await onClickSubmit();
-    setIsSubmitting(false);
+    if (lastStep) {
+      setShowAppointmentModal(true);
+    } else {
+      setIsSubmitting(true);
+      await onClickSubmit();
+      setIsSubmitting(false);
+    }
   };
-
   const handleReset = async () => {
     setIsSubmitting(true);
     await onClickReset();
@@ -88,16 +100,25 @@ export const MeasureStepperActions: React.FC<MeasureStepperActionsProps> = ({
       {showSubmit && (
         <Button
           color="primary"
-          variant="outlined"
+          variant="contained"
           onClick={handleSubmit}
           size="small"
           disabled={isSubmitting || showReset}
+          style={{
+            color: "black",
+            backgroundColor: "#d7b162",
+            border: "1px solid #d7b162",
+          }}
         >
           {lastStep
             ? t("measure.stepper.actions.enter")
             : t("measure.stepper.actions.next")}
         </Button>
       )}
+      <AppointmentModal
+        open={showAppointmentModal}
+        onClose={() => setShowAppointmentModal(false)}
+      />
     </Box>
   );
 };

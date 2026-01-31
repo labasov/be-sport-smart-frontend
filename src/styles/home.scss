@@ -1,0 +1,37 @@
+@import "./mixins";
+
+.hero-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 15px;
+  padding: 40px 0;
+}
+
+.hero-title {
+  font-size: 60px;
+  margin: 0;
+  line-height: 1.2;
+  max-width: 250px;
+  text-align: center;
+  // color: #ab1105 !important;
+  color: #303030 !important;
+  // color: #9c1005 !important;
+  // color: crimson !important;
+  @include tablet {
+    font-size: 80px;
+    max-width: 400px;
+  }
+  @include desktop {
+    font-size: 100px;
+    max-width: none;
+  }
+}
+
+.hero-button {
+  transition: transform 1s ease;
+  &:hover {
+    transform: scale(1.05);
+  }
+}

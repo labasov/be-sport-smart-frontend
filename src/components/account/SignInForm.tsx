@@ -10,8 +10,8 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { Eye as EyeIcon } from "@phosphor-icons/react/dist/ssr/Eye";
 import { EyeSlash as EyeSlashIcon } from "@phosphor-icons/react/dist/ssr/EyeSlash";
-import { GoogleLogo } from "@phosphor-icons/react/dist/ssr/GoogleLogo";
 import { GithubLogo } from "@phosphor-icons/react/dist/ssr/GithubLogo";
+import { GoogleLogo } from "@phosphor-icons/react/dist/ssr/GoogleLogo";
 import * as React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
@@ -67,7 +67,10 @@ export function SignInForm(): React.JSX.Element {
         const knownError = error as ServerErrorResponse;
         const message = knownError.response?.data?.detail;
 
-        setError("root", { type: "server", message : (message || t("auth.errors.signIn")) });
+        setError("root", {
+          type: "server",
+          message: message || t("auth.errors.signIn"),
+        });
       }
 
       setIsPending(false);
@@ -81,8 +84,29 @@ export function SignInForm(): React.JSX.Element {
   };
 
   return (
-    <Stack spacing={4}>
-      <Stack spacing={1}>
+    <Stack spacing={4} sx={{ position: "relative", padding: "20px" }}>
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          zIndex: 0,
+          backdropFilter: "blur(12px)",
+          backgroundColor: "rgba(255, 255, 255, 0.3)",
+          padding: "2rem",
+          borderRadius: "16px",
+        }}
+      />
+      <Stack
+        spacing={1}
+        sx={{
+          position: "relative",
+          zIndex: 1,
+          // borderRadius: "16px",
+        }}
+      >
         <Typography variant="h4">Sign in</Typography>
         <Typography color="text.secondary" variant="body2">
           {t("auth.actions.dontHaveAccount")}{" "}
@@ -96,8 +120,10 @@ export function SignInForm(): React.JSX.Element {
           </Link>
         </Typography>
       </Stack>
+
+      {/* Форма */}
       <form onSubmit={handleSubmit(onSubmit)}>
-        <Stack spacing={2}>
+        <Stack spacing={2} sx={{ position: "relative", zIndex: 1 }}>
           <Controller
             control={control}
             name="email"
@@ -109,9 +135,9 @@ export function SignInForm(): React.JSX.Element {
                   label={t("auth.fields.emailAddress")}
                   type="email"
                 />
-                {errors.email ? (
+                {errors.email && (
                   <FormHelperText>{errors.email.message}</FormHelperText>
-                ) : null}
+                )}
               </FormControl>
             )}
           />
@@ -128,26 +154,22 @@ export function SignInForm(): React.JSX.Element {
                       <EyeIcon
                         cursor="pointer"
                         fontSize="var(--icon-fontSize-md)"
-                        onClick={(): void => {
-                          setShowPassword(false);
-                        }}
+                        onClick={() => setShowPassword(false)}
                       />
                     ) : (
                       <EyeSlashIcon
                         cursor="pointer"
                         fontSize="var(--icon-fontSize-md)"
-                        onClick={(): void => {
-                          setShowPassword(true);
-                        }}
+                        onClick={() => setShowPassword(true)}
                       />
                     )
                   }
                   label={t("auth.fields.password")}
                   type={showPassword ? "text" : "password"}
                 />
-                {errors.password ? (
+                {errors.password && (
                   <FormHelperText>{errors.password.message}</FormHelperText>
-                ) : null}
+                )}
               </FormControl>
             )}
           />
@@ -160,9 +182,7 @@ export function SignInForm(): React.JSX.Element {
               {t("auth.actions.forgotPassword")}
             </Link>
           </div>
-          {errors.root ? (
-            <Alert color="error">{errors.root.message}</Alert>
-          ) : null}
+          {errors.root && <Alert color="error">{errors.root.message}</Alert>}
           <Button disabled={isPending} type="submit" variant="contained">
             {t("auth.actions.signIn")}
           </Button>
@@ -170,7 +190,7 @@ export function SignInForm(): React.JSX.Element {
             variant="outlined"
             color="secondary"
             onClick={() => handleOAuthLogin("github")}
-            startIcon={<GithubLogo weight="bold"/>}
+            startIcon={<GithubLogo weight="bold" />}
             disabled={isPending}
           >
             {t("auth.actions.signInWithGithub")}
@@ -179,7 +199,7 @@ export function SignInForm(): React.JSX.Element {
             variant="outlined"
             color="secondary"
             onClick={() => handleOAuthLogin("google")}
-            startIcon={<GoogleLogo weight="bold"/>}
+            startIcon={<GoogleLogo weight="bold" />}
             disabled={isPending}
           >
             {t("auth.actions.signInWithGoogle")}

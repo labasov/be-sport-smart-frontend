@@ -1,0 +1,89 @@
+@import "./mixins";
+
+.about-us-page {
+  max-width: 1440px;
+  margin: 36px auto;
+  @include tablet {
+    padding: 24px;
+  }
+}
+.about-us-title {
+  margin-bottom: 24px !important;
+  font-size: 36px !important;
+  text-align: center;
+}
+.about-us-subtitle {
+  margin-top: 20px;
+  display: block;
+}
+.about-us-text {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+.about-us-image {
+  width: 100%;
+  border-radius: 10px;
+  @include tablet {
+    width: 420px;
+  }
+}
+
+// .about-us-columns {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 2rem;
+//   margin-top: 1rem;
+
+//   div {
+//     ol {
+//       padding-left: 1.5rem;
+//       list-style-type: decimal;
+
+//       li {
+//         margin-bottom: 0.5rem;
+//         font-size: 1rem;
+//         line-height: 1.5;
+//       }
+//     }
+//   }
+
+//   @include tablet {
+//     flex-direction: row;
+//     justify-content: space-between;
+
+//     div {
+//       flex: 1;
+//       min-width: 220px;
+//     }
+//   }
+// }
+.about-us-columns {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 1rem;
+
+  div {
+    ol {
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+
+      li {
+        // margin-bottom: 0.5rem;
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+    }
+  }
+
+  @include tablet {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px;
+
+    div {
+      flex: none;
+      min-width: 220px;
+    }
+  }
+}

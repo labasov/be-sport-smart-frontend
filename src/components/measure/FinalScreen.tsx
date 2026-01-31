@@ -1,4 +1,4 @@
-import { Box, Typography, Button } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { Check as CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import React from "react";
 
@@ -6,9 +6,9 @@ import { useStaticTranslation } from "../../hooks/UseTranslation";
 
 const FinalScreen: React.FC = () => {
   const { t } = useStaticTranslation();
-  const handleWhereToEvaluateClick = () => {
-    console.log("Where to evaluate clicked");
-  };
+  // const handleWhereToEvaluateClick = () => {
+  //   console.log("Where to evaluate clicked");
+  // };
 
   return (
     <Box
@@ -31,24 +31,31 @@ const FinalScreen: React.FC = () => {
         }}
       >
         <CheckIcon size={100} color="green" />
-        <Typography variant="h4" sx={{ marginBottom: 2 }}>
+        {t("measure.finalScreen.wellDone")
+          .split("<br />")
+          .map((line, idx) => (
+            <Typography variant="h4" sx={{ marginBottom: 2 }} key={idx}>
+              {line}
+            </Typography>
+          ))}
+        {/* <Typography variant="h4" sx={{ marginBottom: 2 }}>
           {t("measure.finalScreen.wellDone")}
-        </Typography>
+        </Typography> */}
         <Typography variant="body1" sx={{ marginBottom: 2 }}>
-          {t("measure.finalScreen.complitionTitle")}
+          {t("measure.finalScreen.complitionDescription")}
           <br />
           <br />
           <span style={{ fontStyle: "italic", fontSize: "0.875rem" }}>
-            {t("measure.finalScreen.complitionDescription")}
+            {t("measure.finalScreen.complitionTitle")}
           </span>
         </Typography>
-        <Button
+        {/* <Button
           variant="contained"
           color="primary"
           onClick={handleWhereToEvaluateClick}
         >
           {t("measure.finalScreen.whereToExamine")}
-        </Button>
+        </Button> */}
       </Box>
     </Box>
   );

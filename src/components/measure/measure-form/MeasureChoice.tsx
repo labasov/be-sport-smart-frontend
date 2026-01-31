@@ -9,6 +9,7 @@ interface MeasureChoiceProps {
   onChange: (value: boolean) => void;
   variant?: "outlined" | "filled" | "standard";
   value?: string;
+  disabled?: boolean;
 }
 
 export const MeasureChoice: React.FC<MeasureChoiceProps> = ({
@@ -23,7 +24,7 @@ export const MeasureChoice: React.FC<MeasureChoiceProps> = ({
     <Checkbox
       checked={value === "true" ? true : false}
       onChange={(event) => onChange(event.target.checked)}
-      inputProps={{ 'aria-label': label }}
+      inputProps={{ "aria-label": label }}
     />
   );
 };

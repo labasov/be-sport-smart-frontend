@@ -1,5 +1,11 @@
 import { Global } from "@emotion/react";
-import { Container, styled, SwipeableDrawer, Typography, useMediaQuery } from "@mui/material";
+import {
+  Container,
+  styled,
+  SwipeableDrawer,
+  Typography,
+  useMediaQuery,
+} from "@mui/material";
 import { grey } from "@mui/material/colors";
 import * as React from "react";
 
@@ -32,6 +38,7 @@ export function MeasureStepperDrawer(): React.JSX.Element {
   const toggleDrawer = (open: boolean) => () => {
     setDrawerOpen(open);
   };
+
   return (
     <>
       <Global
@@ -45,11 +52,12 @@ export function MeasureStepperDrawer(): React.JSX.Element {
         }}
       />
       <Container maxWidth="sm" ref={containerRef} />
-      <SwipeableDrawer
+
+      {isMobile && (
+        <SwipeableDrawer
           className="EvaluationDrawer"
           container={containerRef.current}
           anchor="bottom"
-          hidden={!isMobile}
           open={drawerOpen}
           onClose={toggleDrawer(false)}
           onOpen={toggleDrawer(true)}
@@ -70,19 +78,19 @@ export function MeasureStepperDrawer(): React.JSX.Element {
               left: 0,
             }}
           >
-            <Puller/>
+            <Puller />
             <Typography
               onClick={() => toggleDrawer(!drawerOpen)}
               sx={{ p: 2, color: "text.secondary" }}
             >
-             {t("measure.form.title")}
+              {t("measure.form.title")}
             </Typography>
           </StyledBox>
-          <StyledBox 
-            sx={{ maxHeight: "100vh", overflowY: "auto" }}>
+          <StyledBox sx={{ maxHeight: "100vh", overflowY: "auto" }}>
             <MeasureStepperDrawerForm />
           </StyledBox>
         </SwipeableDrawer>
+      )}
     </>
   );
 }

@@ -9,7 +9,7 @@ import { useUserStore } from "../../stores/UserStore";
 export const CuteAvatar = (props: { size: number }) => {
   const { userEmail } = useUserStore();
   const { getMeasureValue } = useMeasureValuesStore();
-  const gender = getMeasureValue({ name: "gender"} as unknown as Measure);
+  const gender = getMeasureValue({ name: "gender" } as unknown as Measure);
   const config = genConfig(userEmail);
   config.sex = gender === "Female" ? "woman" : "man";
   config.eyeBrowStyle = gender === "Female" ? "upWoman" : "up";

@@ -1,13 +1,14 @@
 {
   "sport": {
     "rank": {
-      "title":"Your sports",
+      "title": "Your sports",
       "alerts": {
         "topSportUpdate": "#1 sport updated! Keep measuring for accuracy!",
         "nonValidMeasure": "Please provide a valid value for the measure",
         "measureAccepted": "Measure accepted. Keep entering to update rankings!",
-        "measureBelowMin": "Unfortuately, we doesn't support this measure less than {{min}}.",
-        "measureAboveMax": "Unfortuately, we doesn't support this measure more than {{max}}."
+        "measureBelowMin": "Unfortunately, we doesn't support this measure less than {{min}}.",
+        "measureAboveMax": "Unfortunately, we doesn't support this measure more than {{max}}.",
+        "emptyFormField": "Please fill out all fields."
       }
     },
     "table": {
@@ -15,16 +16,13 @@
         "sport": "Sport",
         "score": "Score",
         "important": "Important",
-        "recomendation": "Recomendation"
+        "recommendation": "Recommendation"
       },
       "labels": {
-        "top1": "The Best Choice",
-        "top2": "Excellent Choice",
-        "top3": "Highly Recommended",
-        "top4": "Recommended",
-        "top5": "Good Option",
-        "top6": "Considerable Choice",
-        "top7": "Not Recommended",
+        "top1": "Smart choice",
+        "top2": "Could be a great fit",
+        "top3": "Carefully consider",
+        "top4": "May not be a good fit",
         "unknown": "Unknown"
       },
       "fullList": "View all"
@@ -34,24 +32,23 @@
     "stepper": {
       "title": "Measurement",
       "actions": {
-        "next": "Enter",
+        "next": "Next",
         "back": "Back",
         "reset": "Start over",
-        "enter": "Done",
+        "enter": "Interested",
         "startOverQuestion": "Are you sure you want to start over?"
       }
     },
     "finalScreen": {
-      "wellDone": "Well done!",
-      "whereToExamine": "Where to examine?",
-      "complitionTitle": "You've successfully completed all home measures.",
-      "complitionDescription": "For more accurate, Olympic-level rankings, visit a gym facility. Click the button below to find out where."
+      "wellDone": "Thank you! <br /> Your data has been successfully received.",
+      "whereToExamine": "",
+      "complitionTitle": "Thank you for your interest and commitment to discovering your athletic potential!",
+      "complitionDescription": "You’ve been added to our waitlist for the next stage of evaluation — a full assessment session. We’ll contact you as soon as possible to schedule it."
     },
     "form": {
       "title": "Measure form",
-      "help": "Measure",
+      "help": "Why",
       "howToMeasure": "How to measure {{measureName}}"
-
     }
   },
   "common": {

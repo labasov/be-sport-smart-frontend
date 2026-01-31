@@ -14,7 +14,7 @@ export default function MetricsToolbar(): React.JSX.Element {
 
   return (
     <>
-      {auth.user && (
+      {(auth.user && (
         <>
           <Grid lg={3} sm={6} xs={12}>
             <BmiWidget />
@@ -29,7 +29,7 @@ export default function MetricsToolbar(): React.JSX.Element {
             <GrowthVelocityWidget />
           </Grid>
         </>
-      ) || (
+      )) || (
         <Grid lg={12} xs={12}>
           <GuestWidget />
         </Grid>

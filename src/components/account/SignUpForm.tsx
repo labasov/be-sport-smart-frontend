@@ -75,7 +75,10 @@ export function SignUpForm(): React.JSX.Element {
 
         const message = knownError.response?.data?.detail;
 
-        setError("root", { type: "server", message : (message || t("auth.errors.signUp")) });
+        setError("root", {
+          type: "server",
+          message: message || t("auth.errors.signUp"),
+        });
       }
 
       setIsPending(false);
@@ -91,8 +94,29 @@ export function SignUpForm(): React.JSX.Element {
   );
 
   return (
-    <Stack spacing={3}>
-      <Stack spacing={1}>
+    <Stack spacing={3} sx={{ position: "relative", padding: "20px" }}>
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backdropFilter: "blur(3px)",
+          WebkitBackdropFilter: "blur(3px)",
+          borderRadius: "16px",
+          zIndex: 0,
+          padding: "20px",
+        }}
+      />
+      <Stack
+        spacing={1}
+        sx={{
+          position: "relative",
+          zIndex: 1,
+          // borderRadius: "16px",
+        }}
+      >
         <Typography variant="h4">Sign up</Typography>
         <Typography color="text.secondary" variant="body2">
           {t("auth.actions.alreadyHaveAccount")}{" "}
@@ -106,7 +130,10 @@ export function SignUpForm(): React.JSX.Element {
           </Link>
         </Typography>
       </Stack>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        style={{ position: "relative", zIndex: 1 }}
+      >
         <Stack spacing={2}>
           <Controller
             control={control}

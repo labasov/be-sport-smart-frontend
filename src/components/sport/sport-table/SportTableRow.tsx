@@ -1,9 +1,13 @@
-import { TableRow, TableCell, Chip } from '@mui/material';
-import React from 'react';
+import { TableRow, TableCell, Chip } from "@mui/material";
+import { styled } from "@mui/material/styles";
+import React from "react";
 
-import { Status, StatusMap } from '../../../hooks/UseRankedSports';
-import { useDynamicTranslation, useStaticTranslation } from '../../../hooks/UseTranslation';
-import { ComputationResult } from '../../../services/core-service/interfaces';
+import { Status, StatusMap } from "../../../hooks/UseRankedSports";
+import {
+  // useDynamicTranslation,
+  useStaticTranslation,
+} from "../../../hooks/UseTranslation";
+import { ComputationResult } from "../../../services/core-service/interfaces";
 
 interface SportTableRowProps {
   sport: ComputationResult;
@@ -11,22 +15,42 @@ interface SportTableRowProps {
   getStatusByRank: (rank: number) => Status;
 }
 
-export const SportTableRow: React.FC<SportTableRowProps> = ({ sport, getStatusByRank }) => {
-  const { t } = useDynamicTranslation();
+const CustomChip = styled(Chip)(() => ({
+  "& .MuiChip-label": {
+    color: "#fff",
+  },
+}));
+
+export const SportTableRow: React.FC<SportTableRowProps> = ({
+  sport,
+  getStatusByRank,
+}) => {
+  // const { t } = useDynamicTranslation();
   const { t: tStatic } = useStaticTranslation();
   const { result } = sport;
   const { label, color } = isNaN(result)
     ? StatusMap.unknown
     : getStatusByRank(result);
 
+  function formatName(text: string): string {
+    return text
+      .replace(/_/g, " ")
+      .replace(/\b\w/g, (char) => char.toUpperCase());
+  }
+
   return (
     <TableRow hover key={sport.name}>
-      <TableCell>{t(`sports.${sport.name}.name`)}</TableCell>
+      {/* <TableCell>{t(`sports.${sport.name}.name`)}</TableCell> */}
+      <TableCell>{formatName(sport.name)}</TableCell>
       <TableCell>
-        <Chip color={color} label={tStatic(`sport.table.labels.${label}`)} size="small" />
+        <CustomChip
+          color={color}
+          label={tStatic(`sport.table.labels.${label}`)}
+          size="small"
+        />
       </TableCell>
-      <TableCell>{isNaN(result) ? '-' : result.toFixed(2)}</TableCell>
-      <TableCell>-</TableCell>
+      <TableCell>{isNaN(result) ? "-" : result.toFixed(2)}</TableCell>
+      {/* <TableCell>-</TableCell> */}
     </TableRow>
   );
 };

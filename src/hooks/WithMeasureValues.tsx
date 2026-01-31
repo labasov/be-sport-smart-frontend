@@ -34,8 +34,9 @@ const withMeasureValueChanges = <P extends object>(
 
     useEffect(() => {
       const currentValues = getMetricValues();
+      console.log(currentValues);
       let valuesChanged = false;
-    
+
       for (const currentValue of currentValues) {
         const previousValue = previousValuesRef.current.find(
           (prev) => prev.name === currentValue.name
@@ -45,12 +46,12 @@ const withMeasureValueChanges = <P extends object>(
           break;
         }
       }
-    
+
       if (valuesChanged) {
         if (childRef.current) {
           childRef.current.onMeasureValuesChange(coreService, currentValues);
         }
-    
+
         previousValuesRef.current = currentValues;
       }
     }, [sports]);
