@@ -1,4 +1,5 @@
 export const routes = {
+  appointment: "/appointment",
   home: "/",
   evaluation: "/evaluation",
   faqs: "/faqs",

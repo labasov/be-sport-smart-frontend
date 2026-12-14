@@ -35,7 +35,15 @@
 
 // export default HomePageWithTelemetry;
 // Required imports
-import { Button, Modal, Box, Typography, TextField } from "@mui/material";
+import {
+  Button,
+  Modal,
+  Box,
+  Typography,
+  TextField,
+  Dialog,
+  DialogContent,
+} from "@mui/material";
 import { Check as CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -146,99 +154,109 @@ export default function HomePage() {
       >
         <Box sx={{ ...modalStyle }}>
           {step === "professional" ? (
-            <>
-              <Typography
-                variant="h6"
-                gutterBottom
-                align="center"
-                sx={{ mb: 5 }}
-              >
-                Professional Assessment
-              </Typography>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  // тут отправка формы
-                  setStep("success");
-                }}
-              >
-                <TextField
-                  fullWidth
-                  name="name"
-                  label="First Name"
-                  required
-                  value={form.name}
-                  onChange={handleInputChange}
-                  sx={{ mb: 2 }}
+            <Dialog open={open} maxWidth="md" fullWidth>
+              <DialogContent sx={{ p: 0, height: "80vh" }}>
+                <iframe
+                  src="https://book.squareup.com/appointments/opkigbluwz8hzi/location/L2FQVK1M7BM11/services"
+                  width="100%"
+                  height="100%"
+                  style={{ border: "none" }}
                 />
-                <TextField
-                  fullWidth
-                  name="email"
-                  label="Email"
-                  required
-                  value={form.email}
-                  onChange={handleInputChange}
-                  sx={{ mb: 2 }}
-                />
-                <TextField
-                  fullWidth
-                  name="phone"
-                  label="Phone Number"
-                  required
-                  value={form.phone}
-                  onChange={handleInputChange}
-                  sx={{ mb: 2 }}
-                />
-                <TextField
-                  fullWidth
-                  name="zip"
-                  label="ZIP Code"
-                  required
-                  value={form.zip}
-                  onChange={handleInputChange}
-                  sx={{ mb: 2 }}
-                />
-
-                <Box
-                  sx={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    mt: 3,
-                  }}
-                >
-                  <Button
-                    variant="outlined"
-                    onClick={() => setStep("select")}
-                    sx={{
-                      color: "#d7b162",
-                      borderColor: "#d7b162",
-                      "&:hover": {
-                        transform: "scale(1.05)",
-                        borderColor: "#d7b162",
-                        backgroundColor: "transparent",
-                      },
-                    }}
-                  >
-                    Back
-                  </Button>
-                  <Button
-                    type="submit"
-                    variant="contained"
-                    sx={{
-                      color: "black",
-                      backgroundColor: "#d7b162",
-                      "&:hover": {
-                        transform: "scale(1.05)",
-                        backgroundColor: "#d7b162",
-                      },
-                    }}
-                  >
-                    Submit
-                  </Button>
-                </Box>
-              </form>
-            </>
+              </DialogContent>
+            </Dialog>
           ) : (
+            // <>
+            //   <Typography
+            //     variant="h6"
+            //     gutterBottom
+            //     align="center"
+            //     sx={{ mb: 5 }}
+            //   >
+            //     Professional Assessment
+            //   </Typography>
+            //   <form
+            //     onSubmit={(e) => {
+            //       e.preventDefault();
+            //       // тут отправка формы
+            //       setStep("success");
+            //     }}
+            //   >
+            //     <TextField
+            //       fullWidth
+            //       name="name"
+            //       label="First Name"
+            //       required
+            //       value={form.name}
+            //       onChange={handleInputChange}
+            //       sx={{ mb: 2 }}
+            //     />
+            //     <TextField
+            //       fullWidth
+            //       name="email"
+            //       label="Email"
+            //       required
+            //       value={form.email}
+            //       onChange={handleInputChange}
+            //       sx={{ mb: 2 }}
+            //     />
+            //     <TextField
+            //       fullWidth
+            //       name="phone"
+            //       label="Phone Number"
+            //       required
+            //       value={form.phone}
+            //       onChange={handleInputChange}
+            //       sx={{ mb: 2 }}
+            //     />
+            //     <TextField
+            //       fullWidth
+            //       name="zip"
+            //       label="ZIP Code"
+            //       required
+            //       value={form.zip}
+            //       onChange={handleInputChange}
+            //       sx={{ mb: 2 }}
+            //     />
+
+            //     <Box
+            //       sx={{
+            //         display: "flex",
+            //         justifyContent: "space-between",
+            //         mt: 3,
+            //       }}
+            //     >
+            //       <Button
+            //         variant="outlined"
+            //         onClick={() => setStep("select")}
+            //         sx={{
+            //           color: "#d7b162",
+            //           borderColor: "#d7b162",
+            //           "&:hover": {
+            //             transform: "scale(1.05)",
+            //             borderColor: "#d7b162",
+            //             backgroundColor: "transparent",
+            //           },
+            //         }}
+            //       >
+            //         Back
+            //       </Button>
+            //       <Button
+            //         type="submit"
+            //         variant="contained"
+            //         sx={{
+            //           color: "black",
+            //           backgroundColor: "#d7b162",
+            //           "&:hover": {
+            //             transform: "scale(1.05)",
+            //             backgroundColor: "#d7b162",
+            //           },
+            //         }}
+            //       >
+            //         Submit
+            //       </Button>
+            //     </Box>
+            //   </form>
+            // </>
             <>
               <CheckIcon size={100} color="green" />
               <Typography variant="h6" gutterBottom>

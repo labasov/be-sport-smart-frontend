@@ -5,6 +5,7 @@ import AboutUs from "../pages/AboutUs";
 import EvaluationPage from "../pages/EvaluationDashboard";
 import FAQPage from "../pages/FAQs";
 import HomePage from "../pages/HomePage";
+import Appointment from "../pages/Appointment";
 import { SignPage } from "../pages/SignPage";
 import SportManagerPage from "../pages/SportManager";
 import { routes } from "../routes";
@@ -37,6 +38,7 @@ const MainRoutes: FC = (): ReactElement => {
         <Route path={routes.sportScoreData} element={<SportManagerPage />} />
         <Route path={routes.faqs} element={<FAQPage />} />
         <Route path={routes.aboutUs} element={<AboutUs />} />
+        <Route path={routes.appointment} element={<Appointment />} />
       </Routes>
     </>
   );

@@ -5,7 +5,9 @@ import {
   Box,
   Typography,
   TextField,
+  Dialog,
   IconButton,
+  DialogContent,
 } from "@mui/material";
 import { keyframes } from "@mui/system";
 import { Check as CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
